@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, enquiry } from '../data/site';
+---
+<Base title="Privacy | Infraforge Solutions" description="What this website collects, and how to ask about it." close={false}>
+  <section class="section_text sheet text-page"><div class="padding-global padding-section-large"><div class="container-large">
+    <h1>Privacy</h1>
+    <div class="prose">
+      <p>This website is run by {company.legalName}, company number {company.number}.</p>
+      <h2>What the site collects</h2>
+      <p>The site sets no cookies and runs no analytics. Its fonts and pictures are served from the site itself.</p>
+      <h2>Enquiries</h2>
+      <p>{enquiry.endpoint
+        ? 'The enquiry form sends your name, email address and project details to us so that we can answer you.'
+        : 'The enquiry form opens a message in your own email app with your name, email address and project details. Nothing is sent until you send that message.'}</p>
+      <h2>Your information</h2>
+      <p>To ask what we hold about you, or to have it corrected or deleted, write to {company.address.join(', ')}. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk/">ico.org.uk</a>.</p>
+    </div>
+  </div></div></section>
+</Base>

@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown, CalendarDays, MapPin, Ruler } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Photo from '../components/Photo.astro';
+import Facts from '../components/Facts.astro';
+import Activities from '../components/Activities.astro';
+import crane from '../assets/cutouts/crane.png';
+import { company, services } from '../data/site';
+// each is a line of the official scope of a registered activity
+const works = [
+  ['paving', 'Asphalt paving', 'roads', 'Two rollers and a paver laying fresh asphalt'],
+  ['footway', 'Streets and footways', 'roads', 'New paving slabs and kerbs beside a closed road'],
+  ['roadworks', 'Barriers and signs', 'roads', 'Red barriers and cones along a road'],
+  ['track', 'Railway lines', 'railways', 'Concrete sleepers on fresh ballast'],
+  ['tower', 'Power lines', 'utilities', 'Workers assembling a steel transmission tower'],
+  ['house', 'New homes', 'buildings', 'A new house surrounded by scaffolding'],
+];
+const needs = [
+  { icon: Ruler, title: 'What you want built', text: 'The type of work and its rough size.' },
+  { icon: MapPin, title: 'Where it is', text: 'The site address or the nearest town.' },
+  { icon: CalendarDays, title: 'When it starts', text: 'The date work needs to begin.' },
+];
+---
+<Base title="Infraforge Solutions: civil engineering from Aberdeen" moment="word-highlight"
+  description="A Scottish company for roads, railways, power and telecoms lines, and building projects, registered in Aberdeen.">
+
+  <section class="section_home-hero opening opening--home" aria-labelledby="hero-h">
+    <div class="padding-global"><div class="container-large">
+    <p class="ghost" aria-hidden="true" style="--n:10">INFRAFORGE</p>
+    <div class="machine">
+      <Image src={crane} format="webp" quality={80} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 760px, 94vw" loading="eager" fetchpriority="high"
+        alt="A yellow mobile crane raising a steel pole" data-source="stand-in" />
+      <svg class="leads" viewBox="0 0 1000 1093" aria-hidden="true">
+        <g class="wide"><path pathLength="1" d="M225 333H330V762" /><circle cx="330" cy="762" r="7" /><path pathLength="1" d="M520 497H730V700" /><circle cx="520" cy="497" r="7" /></g>
+        <g class="phone"><path pathLength="1" d="M130 300H438" /><circle cx="438" cy="300" r="7" /><path pathLength="1" d="M510 470H850V520" /><circle cx="510" cy="470" r="7" /></g>
+      </svg>
+      <dl class="pins">
+        <div class="pin pin--a"><dt>Registered in</dt><dd>{company.registeredIn}</dd></div>
+        <div class="pin pin--b"><dt>Company number</dt><dd>{company.number}</dd></div>
+      </dl>
+    </div>
+    <h1 id="hero-h">Civil engineering <span>from Aberdeen</span></h1>
+    <div class="opening__lead">
+      <p>Infraforge Solutions works on roads, railways, power and telecoms lines, and building projects.</p>
+      <a class="btn btn--primary" href="/contact/#enquiry">Send an enquiry<Arrow /></a>
+    </div>
+    <a class="tint" href="/services/#roads">
+      <Photo name="paving" alt="" sizes="300px" widths={[320, 640]} eager fetchpriority="low" />
+      <strong>Roads and motorways</strong>
+      <span>New roads, streets and footways, and their surfacing</span>
+    </a>
+    <div class="since"><strong>2024</strong><span>Year incorporated</span></div>
+    <div class="split-card">
+      <h2>What we build</h2>
+      <div class="split-card__body">
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            {services.map((_, i) => <circle cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="23 77" stroke-dashoffset={-(i * 25 + 1)} class={`k${i}`} />)}
+          </svg>
+          <p><strong>{services.length}</strong><span>services</span></p>
+        </div>
+        <ul>{services.map((s, i) => <li><a href={`/services/#${s.id}`}><i class={`k${i}`} aria-hidden="true"></i>{s.name}</a></li>)}</ul>
+      </div>
+    </div>
+    </div></div>
+  </section>
+
+  <section class="section_work on-dark" aria-label="Types of work">
+    <div class="padding-global padding-section-medium padding-bottom-0"><div class="container-large">
+    <ul class="tiles">
+      {works.map(([photo, name, id, alt]) => (
+        <li><a href={`/services/#${id}`}><Photo name={photo} alt={alt} sizes="(min-width: 1024px) 220px, 50vw" widths={[320, 480]} /><span>{name}</span></a></li>
+      ))}
+    </ul>
+    </div></div>
+  </section>
+
+  <section class="section_services on-dark" id="services" aria-labelledby="services-h">
+    <div class="padding-global padding-section-medium"><div class="container-large">
+    <h2 class="centre margin-bottom-large" id="services-h">What each service covers</h2>
+    <div class="deck">
+      <div class="deck__list" role="tablist" aria-labelledby="services-h">
+        {services.map((s, i) => (
+          <button role="tab" type="button" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <s.icon size={20} aria-hidden="true" /><span>{s.name}</span>
+          </button>
+        ))}
+      </div>
+      {services.map((s, i) => (
+        <div class="deck__panel" role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} hidden={i > 0}>
+          <div class="deck__text">
+            <h3>{s.name}</h3>
+            <p>{s.line}</p>
+            {s.covers.length > 0 && <ul class="scope">{s.covers.map((c) => <li>{c}</li>)}</ul>}
+            <a class="link" href={`/services/#${s.id}`}>See this service</a>
+          </div>
+          <div class="deck__pic"><Photo name={s.photo} alt={s.alt} sizes="(min-width: 1024px) 50vw, 94vw" /></div>
+        </div>
+      ))}
+    </div>
+    </div></div>
+  </section>
+
+  <section class="section_enquiry sheet" aria-label="What to put in an enquiry">
+    <div class="padding-global padding-section-large"><div class="container-large">
+    <div class="centre margin-bottom-large"><h2 class="statement">Tell us <strong>what you want built</strong>, where it is and <strong>when it needs to start</strong></h2></div>
+    <ul class="needs">
+      {needs.map(({ icon: Icon, title, text }) => <li><Icon size={32} strokeWidth={1.5} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></li>)}
+    </ul>
+    </div></div>
+    <div class="glow"><div class="padding-global padding-section-large"><div class="container-large">
+      <div class="centre" data-moment="word-highlight"><p class="mo-wh__text statement">Infraforge Solutions is registered to build roads, railways, and <strong>power and telecoms lines</strong>, and to develop building projects for sale</p></div>
+      <a class="down" href="#company" aria-label="Go to the company record"><ArrowDown size={24} aria-hidden="true" /></a>
+    </div></div></div>
+  </section>
+
+  <section class="section_company" id="company" aria-label="Company record">
+    <div class="padding-global padding-section-medium"><div class="container-large">
+    <Facts>
+      <h2>Registered in Aberdeen</h2>
+      <p>Other firms with similar names sell cloud engineering and email services. Check for the number {company.number} to be sure you have the right company.</p>
+      <a class="btn btn--primary" href="/company/">See company details<Arrow /></a>
+    </Facts>
+    <Activities />
+    </div></div>
+  </section>
+</Base>

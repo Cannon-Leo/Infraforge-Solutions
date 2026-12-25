@@ -1,0 +1,14 @@
+---
+// The framed opening of an inner page: the ghost word behind, the title and words left, a picture or a form right.
+interface Props { word: string; title: string; class?: string }
+const { word, title, class: cls } = Astro.props;
+---
+<section class:list={['section_page-hero', 'opening', 'opening--page', cls]} aria-labelledby="hero-h">
+  <div class="padding-global"><div class="container-large">
+  <p class="ghost" aria-hidden="true" style={`--n:${word.length}`}>{word}</p>
+  <div class="opening__split">
+    <div class="opening__copy"><h1 id="hero-h">{title}</h1><slot /></div>
+    <div class="opening__side"><slot name="side" /></div>
+  </div>
+  </div></div>
+</section>

@@ -1,0 +1,34 @@
+---
+import Arrow from './Arrow.astro';
+import { company, services } from '../data/site';
+interface Props { close?: boolean }
+const { close = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="foot on-dark">
+  <div class="padding-global padding-section-large"><div class="container-large">
+    {close && (
+      <div class="foot__close">
+        <h2>Send your project details</h2>
+        <p class="t-lead">Say what you want built, where it is and when it needs to start.</p>
+        <a class="btn btn--primary" href="/contact/#enquiry">Send an enquiry<Arrow /></a>
+      </div>
+    )}
+    <div class="foot__cols">
+      <div class="foot__name">
+        <a class="nav__logo" href="/"><span class="mark" data-mark="ring" aria-hidden="true"></span>{company.name}</a>
+        <p class="muted">Roads, railways, utility lines and building projects.</p>
+      </div>
+      <div><h3>Services</h3><ul>{services.map((s) => <li><a href={`/services/#${s.id}`}>{s.name}</a></li>)}</ul></div>
+      <div><h3>Company</h3><ul>
+        <li><a href="/company/">Company details</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul></div>
+    </div>
+    <div class="foot__legal t-small muted">
+      <p>{company.legalName} is registered in {company.registeredIn}, number {company.number}. Registered office: {company.address.join(', ')}.</p>
+      <p>&copy; {year} {company.legalName}. <a href="/credits/">Photographs via Wikimedia Commons</a></p>
+    </div>
+  </div></div>
+</footer>

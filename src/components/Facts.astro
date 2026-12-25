@@ -1,0 +1,13 @@
+---
+import { company } from '../data/site';
+const facts = [
+  [company.number, 'Company number'],
+  [company.incorporated, 'Incorporated'],
+  [company.registeredIn, 'Registered in'],
+  ['Private limited', 'Company type'],
+];
+---
+<div class="facts">
+  <div class="facts__text"><slot /></div>
+  <dl class="facts__grid">{facts.map(([v, k]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+</div>

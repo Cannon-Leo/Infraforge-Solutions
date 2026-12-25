@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import { services } from '../data/site';
+---
+<Base title="Services: roads, railways, utility lines and buildings | Infraforge Solutions"
+  description="What each Infraforge Solutions service covers, from asphalt paving and road marking to power lines and new homes.">
+  <PageHero word="SERVICES" title="Civil engineering and building services">
+    <p class="t-lead">Four services: roads, railways, power and telecoms lines, and building projects.</p>
+    <a class="btn btn--primary" href="/contact/#enquiry">Send an enquiry<Arrow /></a>
+    <div slot="side" class="opening__pic"><Photo name="tower" eager alt="Workers assembling a steel transmission tower beneath a crane" sizes="(min-width: 1024px) 60vw, 150vw" style="object-position: 68% 50%" /></div>
+  </PageHero>
+
+  <nav class="section_service-links on-dark" aria-label="Services on this page">
+    <div class="padding-global padding-section-medium"><div class="container-large">
+    <ul class="tiles tiles--four">
+      {services.map((s) => <li><a href={`#${s.id}`}><Photo name={s.photo} alt="" sizes="(min-width: 1024px) 330px, 50vw" widths={[320, 640]} /><span>{s.name}</span></a></li>)}
+    </ul>
+    </div></div>
+  </nav>
+
+  <div class="section_service-list"><div class="padding-global padding-section-medium padding-top-0"><div class="container-large services">
+    {services.map((s) => (
+      <section class="service" id={s.id} aria-labelledby={`${s.id}-h`}>
+        <div class="service__text">
+          <s.icon size={32} strokeWidth={1.5} aria-hidden="true" />
+          <h2 id={`${s.id}-h`}>{s.name}</h2>
+          <p>{s.line}</p>
+          {s.covers.length > 0 && <ul class="scope">{s.covers.map((c) => <li>{c}</li>)}</ul>}
+        </div>
+        <div class="service__pic"><Photo name={s.id === 'utilities' ? 'crane' : s.photo} alt={s.id === 'utilities' ? 'A mobile crane lifting a steel pole on open ground' : s.alt} sizes="(min-width: 1024px) 60vw, 130vw" /></div>
+      </section>
+    ))}
+  </div></div></div>
+</Base>

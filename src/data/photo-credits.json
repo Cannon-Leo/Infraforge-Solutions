@@ -1,0 +1,74 @@
+{
+  "paving": {
+    "title": "Paving Machines",
+    "author": "باراد",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paving_Machines.jpg",
+    "w": 6680,
+    "h": 4846
+  },
+  "track": {
+    "title": "Construction works at Tornio railway station 20240524 001",
+    "author": "Mikko J. Putkonen (Methem)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Construction_works_at_Tornio_railway_station_20240524_001.jpg",
+    "w": 4128,
+    "h": 3096
+  },
+  "tower": {
+    "title": "Electricity transmission tower erection on the U.S. Route 90 in Texas 19",
+    "author": "John Cummings",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Electricity_transmission_tower_erection_on_the_U.S._Route_90_in_Texas_19.JPG",
+    "w": 5184,
+    "h": 3456
+  },
+  "crane": {
+    "title": "Electricity transmission tower erection on the U.S. Route 90 in Texas 15",
+    "author": "John Cummings",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Electricity_transmission_tower_erection_on_the_U.S._Route_90_in_Texas_15.JPG",
+    "w": 5184,
+    "h": 3456
+  },
+  "lineman": {
+    "title": "Electricity transmission tower erection on the U.S. Route 90 in Texas 02",
+    "author": "John Cummings",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Electricity_transmission_tower_erection_on_the_U.S._Route_90_in_Texas_02.JPG",
+    "w": 5184,
+    "h": 3456
+  },
+  "house": {
+    "title": "A replacement building under construction - geograph.org.uk - 4295850",
+    "author": "Stanley Howe",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_replacement_building_under_construction_-_geograph.org.uk_-_4295850.jpg",
+    "w": 3226,
+    "h": 2419
+  },
+  "roadworks": {
+    "title": "Bude Road-Wawne Road Widening Roadworks Kerbstones, Workers and Excavator, Kingston upon Hull Aug26",
+    "author": "Hullian111",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bude_Road-Wawne_Road_Widening_Roadworks_Kerbstones,_Workers_and_Excavator,_Kingston_upon_Hull_Aug26.jpg",
+    "w": 4176,
+    "h": 2784
+  },
+  "footway": {
+    "title": "Musselburgh Rise intersection roadworks, 6 Jun 2026",
+    "author": "Andykatib",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Musselburgh_Rise_intersection_roadworks,_6_Jun_2026.jpg",
+    "w": 4096,
+    "h": 2312
+  }
+}

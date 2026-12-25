@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { MapPin } from '@lucide/astro';
+import { company, enquiry, services } from '../data/site';
+---
+<Base title="Contact Infraforge Solutions about a construction project" close={false}
+  description="Send an enquiry about a road, railway, utility line or building project, or write to the registered office in Aberdeen.">
+  <PageHero word="CONTACT" title="Contact Infraforge Solutions" class="opening--form">
+    <p class="t-lead">Say what you want built, where it is and when it needs to start.</p>
+    <address class="icon-label office"><MapPin size={24} aria-hidden="true" /><span>{company.legalName}<br />{company.address[0]}, {company.address[1]}<br />{company.address[2]}, {company.address[3]}</span></address>
+    <p><a class="link" href={`https://www.openstreetmap.org/search?query=${encodeURIComponent('Gordon Street, Aberdeen')}`}>Get directions</a></p>
+    <div slot="side" class="form-panel" id="enquiry">
+        <h2>Project enquiry</h2>
+        <form class="form" action={enquiry.mailto} method="post" enctype="text/plain" data-endpoint={enquiry.endpoint} data-sent="Your enquiry is in." novalidate>
+          <div class="field"><label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+            <p class="field__error" id="f-name-err" data-text="Write your name." hidden>Write your name.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" />
+            <p class="field__error" id="f-email-err" data-text="Write an email address with an @." hidden>Write an email address with an @.</p></div>
+          <div class="field field--full"><label for="f-service">Service</label>
+            <select id="f-service" name="service">{services.map((s) => <option>{s.name}</option>)}</select></div>
+          <div class="field field--full"><label for="f-message">Project details</label>
+            <textarea id="f-message" name="message" rows="4" required aria-describedby="f-message-err"></textarea>
+            <p class="field__error" id="f-message-err" data-text="Write a line about the project." hidden>Write a line about the project.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Send an enquiry</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+    </div>
+  </PageHero>
+</Base>

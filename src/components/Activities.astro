@@ -1,0 +1,23 @@
+---
+// The four activity codes on the Companies House record, set along one line that draws itself.
+import { services } from '../data/site';
+const at = [[13, 310], [38, 235], [63, 110], [88, 50]];
+---
+<div class="curve" data-draw>
+  <div class="curve__head">
+    <h2>Registered activities</h2>
+    <p>The four activity codes on the company’s Companies House record.</p>
+  </div>
+  <div class="curve__plot">
+    <svg viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M0 320 C60 320 90 318 130 310 S300 275 380 235 S540 145 630 110 S790 55 880 50 S970 47 1000 46" />
+    </svg>
+    <ul>
+      {services.map(({ code, official, icon: Icon }, i) => (
+        <li style={`--x:${at[i][0]}%;--y:${(at[i][1] / 3.6).toFixed(1)}%;--i:${i}`}>
+          <Icon size={28} aria-hidden="true" /><strong>{code}</strong><span>{official}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

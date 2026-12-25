@@ -1,0 +1,27 @@
+---
+import { ExternalLink } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Facts from '../components/Facts.astro';
+import Activities from '../components/Activities.astro';
+import { company } from '../data/site';
+---
+<Base title="Company details: Infraforge Solutions Limited, Aberdeen"
+  description="Registration number, incorporation date and registered office of Infraforge Solutions Limited, a private company in Scotland.">
+  <PageHero word="COMPANY" title="A civil engineering company in Aberdeen">
+    <p class="t-lead">{company.legalName} was incorporated on {company.incorporated}. Its registered office is on Gordon Street.</p>
+    <a class="btn btn--primary" href={company.record}>See the public record<ExternalLink size={16} aria-hidden="true" /></a>
+    <div slot="side" class="opening__pic"><Photo name="roadworks" eager alt="A road narrowed by red barriers and cones, an excavator working on the verge" sizes="(min-width: 1024px) 60vw, 150vw" /></div>
+  </PageHero>
+  <section class="section_details" aria-label="Registered details">
+    <div class="padding-global padding-section-medium"><div class="container-large">
+    <Facts>
+      <h2>Registered details</h2>
+      <p>Registered office: {company.address.join(', ')}.</p>
+      <p>Other firms with similar names sell cloud engineering and email services. Check for the number {company.number} to be sure you have the right company.</p>
+    </Facts>
+    <Activities />
+    </div></div>
+  </section>
+</Base>

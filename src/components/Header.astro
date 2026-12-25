@@ -1,0 +1,42 @@
+---
+import { ChevronDown, HardHat, House, Landmark, Mail, Menu } from '@lucide/astro';
+import Photo from './Photo.astro';
+import { company, services } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$|\.html$/g, '') || '/';
+const current = (href: string) => (path === (href.replace(/\/$/, '') || '/') ? 'page' : undefined);
+const groups = [
+  { label: 'Transport', items: services.slice(0, 2) },
+  { label: 'Utilities and buildings', items: services.slice(2) },
+];
+---
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="ring" aria-hidden="true"></span>{company.name}</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link nav__home" href="/" aria-label="Home" aria-current={current('/')}><House size={18} aria-hidden="true" /><span aria-hidden="true">Home</span></a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="/services/" aria-current={current('/services/')}><HardHat size={16} aria-hidden="true" />Services <ChevronDown class="chev" size={12} aria-hidden="true" /></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            {groups.map((g) => (
+              <div class="menu-col span-3">
+                <p class="t-label">{g.label}</p>
+                {g.items.map((s) => <a href={`/services/#${s.id}`}>{s.name}<span>{s.short}</span></a>)}
+              </div>
+            ))}
+            <a class="menu-card span-3 start-10" href="/company/">
+              <div class="panel"><Photo class="frame__img" name="tower" alt="A steel transmission tower beneath a crane" sizes="302px" widths={[320, 640]} fetchpriority="low" /></div>
+              <span class="t-card">Company details</span>
+              <span class="t-small muted">Registration and office address</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/company/" aria-current={current('/company/')}><Landmark size={16} aria-hidden="true" />Company</a></div>
+      <div class="nav__item"><a class="nav__link" href="/contact/" aria-current={current('/contact/')}><Mail size={16} aria-hidden="true" />Contact</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="/contact/#enquiry">Send an enquiry</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><Menu size={20} aria-hidden="true" /></button>
+  </div>
+</header>

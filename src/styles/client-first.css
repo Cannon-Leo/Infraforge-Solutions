@@ -1,0 +1,40 @@
+/* Finsweet Client-First structure and spacing.
+   Values and breakpoints are those of Finsweet's own starter project, https://client-first-cloneable.webflow.io,
+   read on 25 December 2026. Nesting: page-wrapper > main-wrapper > section_[name] > padding-global +
+   padding-section-[size] > container-[size] > content. */
+:root {
+  --container-large: 80rem; --container-medium: 64rem; --container-small: 48rem;
+  --global-padding: 2.5rem;
+  --section-small: 3rem; --section-medium: 5rem; --section-large: 8rem;
+  --xxtiny: .25rem; --xtiny: .5rem; --tiny: .75rem; --xxsmall: 1rem; --xsmall: 1.25rem; --small: 1.5rem;
+  --medium: 2rem; --large: 3rem; --xlarge: 4rem; --xxlarge: 5rem; --huge: 6rem; --xhuge: 8rem; --xxhuge: 12rem;
+}
+@media (max-width: 991px) {
+  :root {
+    --section-medium: 4rem; --section-large: 6rem;
+    --medium: 1.5rem; --large: 2.5rem; --xlarge: 3rem; --xxlarge: 4rem; --huge: 5rem; --xhuge: 6rem; --xxhuge: 8rem;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --global-padding: 1.25rem;
+    --section-medium: 3rem; --section-large: 5rem;
+    --medium: 1.25rem; --large: 1.5rem; --xlarge: 2rem; --xxlarge: 3rem; --huge: 4rem; --xhuge: 5rem; --xxhuge: 6rem;
+  }
+}
+
+.padding-global { padding-inline: var(--global-padding); }
+.padding-section-small { padding-block: var(--section-small); }
+.padding-section-medium { padding-block: var(--section-medium); }
+.padding-section-large { padding-block: var(--section-large); }
+.container-large, .container-medium, .container-small { width: 100%; margin-inline: auto; }
+.container-large { max-width: var(--container-large); }
+.container-medium { max-width: var(--container-medium); }
+.container-small { max-width: var(--container-small); }
+
+.margin-bottom-small { margin-bottom: var(--small); }
+.margin-bottom-medium { margin-bottom: var(--medium); }
+.margin-bottom-large { margin-bottom: var(--large); }
+.margin-top-large { margin-top: var(--large); }
+.padding-top-0 { padding-top: 0; }
+.padding-bottom-0 { padding-bottom: 0; }

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import credits from '../data/photo-credits.json';
+---
+<Base title="Photograph credits | Infraforge Solutions" description="Photographers, licences and sources of the pictures on this site." close={false}>
+  <section class="section_text sheet text-page"><div class="padding-global padding-section-large"><div class="container-large">
+    <h1>Photograph credits</h1>
+    <div class="prose">
+      <p>These photographs come from Wikimedia Commons. They show other people’s projects, and each has been resized and cropped. The crane on the home page has also been cut out of its sky. Icons are by <a href="https://lucide.dev/icons/">Lucide</a>, ISC licence.</p>
+      <ul class="scope">
+        {Object.values(credits).map((c) => <li><a href={c.page}>{c.title}</a> by {c.author}, <a href={c.licenceUrl}>{c.licence}</a></li>)}
+      </ul>
+    </div>
+  </div></div></section>
+</Base>
