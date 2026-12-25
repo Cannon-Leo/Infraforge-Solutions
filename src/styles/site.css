@@ -203,9 +203,8 @@ body { background: linear-gradient(var(--surround) 0 0) 0 0 / 100% 5rem no-repea
   .pin { padding: 0 1.2em; border-radius: .9em; height: 10.3%; }
   .pin dt { font-size: max(.6875rem, .85em); }
   .pin dd { font-size: 1.4em; }
-  .pin--a { left: 25.5%; top: 37.7%; width: 8.9%; min-width: max-content; }
-  .pin--b { left: 55.4%; top: 69.5%; min-width: 10%; }
-  .leads .phone { display: none; }
+  .pin--a { left: 27%; top: 37.7%; width: 8.9%; min-width: max-content; }
+  .pin--b { left: var(--label-x); top: var(--label-y); min-width: 10%; }
   @container (max-width: 960px) { .split-card .split-card__body { grid-template-columns: 8em minmax(0, 1fr); gap: .8em; } .split-card li a { letter-spacing: -.01em; } }
   .tint, .split-card { border-radius: 1.1em; bottom: 0; height: 15.95em; }
   .tint { left: 0; width: 14.9em; padding: 1.15em 1.1em; gap: .55em; }
@@ -231,11 +230,11 @@ body { background: linear-gradient(var(--surround) 0 0) 0 0 / 100% 5rem no-repea
   .opening--home h1 { order: 1; margin-top: calc(13.6cqw + var(--small)); }
   .opening__lead { order: 2; max-width: 46ch; margin-top: 8px; }
   /* the same scene, cropped to the arm */
-  .machine { order: 3; position: relative; width: 165%; max-width: 1180px; aspect-ratio: 1292 / 810; justify-self: center; margin-block: -7cqw 0; }
+  .machine { order: 3; position: relative; width: 165%; max-width: 1180px; aspect-ratio: 1292 / 810; justify-self: center; margin-block: var(--lift) 0; pointer-events: none; }
   .tint { order: 4; min-height: 210px; } .since { order: 5; } .split-card { order: 6; }
   .pin--a { left: max(20%, 50% - 50cqw); top: 36%; }
-  .pin--b { right: max(20%, 50% - 50cqw); top: 69%; }
-  .leads .wide { display: none; }
+  .pin--b { right: max(20%, 50% - 50cqw); top: var(--label-phone); }
+  .leads circle { r: 7px; }
   .machine > :is(img, canvas) { -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
 }
 @media (max-width: 479px) { .tint { padding: 16px 14px; } .tint strong { font-size: 16px; } .tint > span { font-size: 13px; } }

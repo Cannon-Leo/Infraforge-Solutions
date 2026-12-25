@@ -6,8 +6,9 @@ import Arrow from '../components/Arrow.astro';
 import Photo from '../components/Photo.astro';
 import Facts from '../components/Facts.astro';
 import Activities from '../components/Activities.astro';
-import arm from '../assets/cutouts/arm.webp';
 import { company, services } from '../data/site';
+import { heroMachine, machines } from '../data/machines';
+const machine = machines[heroMachine];
 // each is a line of the official scope of a registered activity
 const works = [
   ['paving', 'Asphalt paving', 'roads', 'Two rollers and a paver laying fresh asphalt'],
@@ -30,12 +31,11 @@ const needs = [
 
   <section class="section_home-hero opening opening--home" aria-labelledby="hero-h">
     <div class="padding-global"><div class="container-large">
-    <div class="machine" data-machine>
-      <Image src={arm} format="webp" quality={82} widths={[900, 1300, 1800]} sizes="(min-width: 1024px) 90vw, 165vw" loading="eager" fetchpriority="high" alt="Illustration of a white machine arm with a steel grab" />
+    <div class="machine" data-machine={heroMachine} data-dots={JSON.stringify(machine.dots)} style={`--lift:${machine.lift};--label-x:${machine.label[0]};--label-y:${machine.label[1]};--label-phone:${machine.label[2]}`}>
+      <Image src={machine.still} format="webp" quality={82} widths={[900, 1300, 1800]} sizes="(min-width: 1024px) 90vw, 165vw" loading="eager" fetchpriority="high" alt={machine.alt} />
       <canvas aria-hidden="true"></canvas>
       <svg class="leads" viewBox="0 0 1292 810" aria-hidden="true">
-        <g class="wide"><path pathLength="1" d="M438 347H511Q519 347 519 355V487" /><circle cx="519" cy="487" r="4.5" /><path pathLength="1" d="M675 399H762Q770 399 770 407V563" /><circle cx="699" cy="399" r="4.5" /></g>
-        <g class="phone"><path pathLength="1" d="M300 330H511Q519 330 519 338V470" /><circle cx="519" cy="470" r="7" /><path pathLength="1" d="M699 399H922Q930 399 930 407V570" /><circle cx="699" cy="399" r="7" /></g>
+        <path pathLength="1" /><path pathLength="1" /><circle r="4.5" /><circle r="4.5" />
       </svg>
       <dl class="pins">
         <div class="pin pin--a"><dt>Registered in</dt><dd>{company.registeredIn}</dd></div>
@@ -147,14 +147,39 @@ const needs = [
     const box = document.querySelector<HTMLElement>('[data-machine]')!, canvas = box.querySelector('canvas')!;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const saving = (navigator as any).connection?.saveData;
+    // each pointer runs from its label to a point on the machine, and is redrawn whenever that point moves
+    const pins = [...box.querySelectorAll<HTMLElement>('.pin')], lines = box.querySelectorAll('.leads path'), ends = box.querySelectorAll('.leads circle');
+    let dots: number[][] = JSON.parse(box.dataset.dots!), labels: { l: number; r: number; t: number; b: number; side: number }[] = [];
+    const n = (v: number) => v.toFixed(1);
+    const point = () => dots.forEach(([x, y], i) => {
+      const { l, r, t, b, side } = labels[i], mid = (t + b) / 2;
+      let d;
+      if (side) { // out of the label's side, then down or up to the machine
+        const x0 = side > 0 ? r : l, dy = y - mid, c = Math.min(8, Math.abs(dy), Math.abs(x - x0)), v = Math.sign(dy);
+        d = `M${n(x0)} ${n(mid)}H${n(x - side * c)}Q${n(x)} ${n(mid)} ${n(x)} ${n(mid + v * c)}V${n(y)}`;
+      } else { // one straight line from the label's nearest edge
+        d = `M${n(Math.min(r - 14, Math.max(l + 14, x)))} ${n(y < mid ? t : b)}L${n(x)} ${n(y)}`;
+      }
+      lines[i].setAttribute('d', d); ends[i].setAttribute('cx', n(x)); ends[i].setAttribute('cy', n(y));
+    });
+    const measure = () => {
+      const k = 1292 / box.clientWidth, still = JSON.parse(box.dataset.dots!);
+      labels = pins.map((p, i) => {
+        const l = p.offsetLeft * k, r = l + p.offsetWidth * k, t = p.offsetTop * k, x = still[i][0];
+        return { l, r, t, b: t + p.offsetHeight * k, side: x > r + 12 ? 1 : x < l - 12 ? -1 : 0 };
+      });
+      point();
+    };
+    measure(); document.fonts?.ready.then(measure); new ResizeObserver(measure).observe(box);
     async function start() {
-      const { mount } = await import('../scripts/machine.js');
+      const { mount } = await (box.dataset.machine === 'crane' ? import('../scripts/machines/crane.js') : import('../scripts/machines/excavator.js'));
       const m = mount(canvas); let clock = 0, last = 0, raf = 0, seen = true, held = false;
-      m.size(); m.draw(0); box.classList.add('is-live');
-      const tick = (now: number) => { clock += Math.min(.05, (now - last) / 1000); last = now; m.draw(clock); raf = requestAnimationFrame(tick); };
+      const draw = () => { dots = m.draw(clock); point(); };
+      m.size(); draw(); box.classList.add('is-live');
+      const tick = (now: number) => { clock += Math.min(.05, (now - last) / 1000); last = now; draw(); raf = requestAnimationFrame(tick); };
       const run = () => { cancelAnimationFrame(raf); raf = 0; if (seen && !document.hidden && !held && !calm.matches) { last = performance.now(); raf = requestAnimationFrame(tick); } };
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(box);
-      new ResizeObserver(() => { m.size(); m.draw(clock); }).observe(canvas);
+      new ResizeObserver(() => { m.size(); draw(); }).observe(canvas);
       const pause = document.querySelector<HTMLButtonElement>('[data-pause]')!; pause.hidden = false;
       pause.addEventListener('click', () => { held = !held; pause.textContent = held ? 'Play the moving machine' : 'Pause the moving machine'; run(); });
       document.addEventListener('visibilitychange', run); calm.addEventListener('change', run);
