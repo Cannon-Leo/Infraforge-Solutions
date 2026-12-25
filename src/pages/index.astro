@@ -47,7 +47,7 @@ const needs = [
     <h1 id="hero-h">Civil engineering <span>from Aberdeen</span></h1>
     <div class="opening__lead">
       <p>Infraforge Solutions works on roads, railways, power and telecoms lines, and building projects.</p>
-      <a class="btn btn--glow" href="/services/">See our services<Construction size={16} aria-hidden="true" /></a>
+      <a class="btn btn--primary" href="/services/">See our services<Construction size={16} aria-hidden="true" /></a>
     </div>
     <a class="tint" href="/services/#roads">
       <strong>Roads and motorways</strong>
@@ -68,11 +68,11 @@ const needs = [
         <div class="ring">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
-              <linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a49dfb" /><stop offset="1" stop-color="#5a52f2" /></linearGradient>
-              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb27a" /><stop offset="1" stop-color="#fb7433" /></linearGradient>
-              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17161f" /><stop offset="1" stop-color="#5d5c69" /></linearGradient>
+              <linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--indigo-soft)" /><stop offset="1" style="stop-color:var(--indigo)" /></linearGradient>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--orange-soft)" /><stop offset="1" style="stop-color:var(--orange)" /></linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--night)" /><stop offset="1" stop-color="#5d5c69" /></linearGradient>
             </defs>
-            {['url(#g0)', 'url(#g1)', 'url(#g2)', '#dbe3f6'].map((c, i) => <path d="M95.500 27.500A48 48 0 0 1 95.500 92.500" stroke={c} transform={`rotate(${i * 90} 60 60)`} />)}
+            {['url(#g0)', 'url(#g1)', 'url(#g2)', 'var(--mist)'].map((c, i) => <path d="M95.500 27.500A48 48 0 0 1 95.500 92.500" style={`stroke:${c}`} transform={`rotate(${i * 90} 60 60)`} />)}
           </svg>
           <p><strong>{services.length}</strong><span>services</span></p>
         </div>
@@ -161,10 +161,5 @@ const needs = [
     }
     const idle = () => (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 300)))(() => start().catch(() => box.classList.remove('is-live')));
     if (!calm.matches && !saving) document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
-
-    const night = document.querySelector<HTMLButtonElement>('[data-night]'), root = document.documentElement;
-    const set = (on: boolean) => { root.toggleAttribute('data-dark-hero', on); night?.setAttribute('aria-pressed', String(on)); };
-    try { set(localStorage.getItem('dark-hero') === '1'); } catch {}
-    night?.addEventListener('click', () => { const on = !root.hasAttribute('data-dark-hero'); set(on); try { localStorage.setItem('dark-hero', on ? '1' : '0'); } catch {} });
   </script>
 </Base>
