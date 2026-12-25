@@ -6,7 +6,7 @@ import credits from '../data/photo-credits.json';
   <section class="section_text sheet text-page"><div class="padding-global padding-section-large"><div class="container-large">
     <h1>Photograph credits</h1>
     <div class="prose">
-      <p>These photographs come from Wikimedia Commons. They show other people’s projects, and each has been resized and cropped. The crane on the home page has also been cut out of its sky. Icons are by <a href="https://lucide.dev/icons/">Lucide</a>, ISC licence.</p>
+      <p>These photographs come from Wikimedia Commons. They show other people’s projects, and each has been resized and cropped. The machine on the home page is an illustration made for this site. Icons are by <a href="https://lucide.dev/icons/">Lucide</a>, ISC licence.</p>
       <ul class="scope">
         {Object.values(credits).map((c) => <li><a href={c.page}>{c.title}</a> by {c.author}, <a href={c.licenceUrl}>{c.licence}</a></li>)}
       </ul>

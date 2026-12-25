@@ -1,9 +1,10 @@
 ---
-import { ChevronDown, HardHat, House, Landmark, Mail, Menu } from '@lucide/astro';
+import { ChevronDown, Headset, HardHat, House, Landmark, Mail, Menu, Moon } from '@lucide/astro';
 import Photo from './Photo.astro';
 import { company, services } from '../data/site';
 const path = Astro.url.pathname.replace(/\/$|\.html$/g, '') || '/';
 const current = (href: string) => (path === (href.replace(/\/$/, '') || '/') ? 'page' : undefined);
+const home = path === '/';
 const groups = [
   { label: 'Transport', items: services.slice(0, 2) },
   { label: 'Utilities and buildings', items: services.slice(2) },
@@ -14,9 +15,9 @@ const groups = [
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="/"><span class="mark" data-mark="ring" aria-hidden="true"></span>{company.name}</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link nav__home" href="/" aria-label="Home" aria-current={current('/')}><House size={18} aria-hidden="true" /><span aria-hidden="true">Home</span></a></div>
+      <div class="nav__item"><a class="nav__link nav__home" href="/" data-label="Home" aria-label="Home" aria-current={current('/')}><House size={18} aria-hidden="true" /><span aria-hidden="true">Home</span></a></div>
       <div class="nav__item">
-        <a class="nav__link" href="/services/" aria-current={current('/services/')}><HardHat size={16} aria-hidden="true" />Services <ChevronDown class="chev" size={12} aria-hidden="true" /></a>
+        <a class="nav__link" href="/services/" data-label="Services" aria-current={current('/services/')}><HardHat size={16} aria-hidden="true" />Services <ChevronDown class="chev" size={12} aria-hidden="true" /></a>
         <div class="nav__menu">
           <div class="wrap grid">
             {groups.map((g) => (
@@ -33,10 +34,16 @@ const groups = [
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="/company/" aria-current={current('/company/')}><Landmark size={16} aria-hidden="true" />Company</a></div>
-      <div class="nav__item"><a class="nav__link" href="/contact/" aria-current={current('/contact/')}><Mail size={16} aria-hidden="true" />Contact</a></div>
+      <div class="nav__item"><a class="nav__link" href="/company/" data-label="Company" aria-current={current('/company/')}><Landmark size={16} aria-hidden="true" />Company</a></div>
+      <div class="nav__item"><a class="nav__link" href="/contact/" data-label="Contact" aria-current={current('/contact/')}><Mail size={16} aria-hidden="true" />Contact</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="/contact/#enquiry">Send an enquiry</a></div>
+    {home ? (
+      <div class="nav__actions">
+        <button class="nav__chip nav__night" type="button" aria-pressed="false" aria-label="Dark opening" data-night><Moon size={16} aria-hidden="true" /></button>
+        <a class="nav__chip" href="#company">Aberdeen <ChevronDown size={12} aria-hidden="true" /></a>
+        <a class="btn nav__contact" href="/contact/#enquiry"><Headset size={16} aria-hidden="true" />Contact us</a>
+      </div>
+    ) : <div class="nav__actions"><a class="btn btn--primary" href="/contact/#enquiry">Send an enquiry</a></div>}
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><Menu size={20} aria-hidden="true" /></button>
   </div>
 </header>

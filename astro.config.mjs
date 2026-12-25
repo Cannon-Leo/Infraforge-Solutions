@@ -13,6 +13,7 @@ export default defineConfig({
       options: {
         variants: [
           { weight: 400, style: 'normal', src: ['@fontsource/poppins/files/poppins-latin-400-normal.woff2'] },
+          { weight: 500, style: 'normal', src: ['@fontsource/poppins/files/poppins-latin-500-normal.woff2'] },
           { weight: 600, style: 'normal', src: ['@fontsource/poppins/files/poppins-latin-600-normal.woff2'] },
         ],
       },
